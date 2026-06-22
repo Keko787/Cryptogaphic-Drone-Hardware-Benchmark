@@ -1,0 +1,13 @@
+# Pinned to the versions validated on the development box so the Raspberry Pi
+# reproduces the same timings. All three require Python >= 3.9.
+#
+#   cryptography  -> SHA-256, HMAC, AES-GCM, ECC scalar mult, ECDSA (native, OpenSSL)
+#   kyber-py      -> Kyber / ML-KEM-768            (pure-Python)
+#   dilithium-py  -> Dilithium / ML-DSA-65         (pure-Python)
+#
+# cryptography ships prebuilt wheels for 64-bit ARM (aarch64) and x86_64, so no
+# compiler is needed there. On 32-bit ARM (armv7l) there is no wheel and it is
+# built from source -- setup_pi.sh installs Rust + OpenSSL headers for that case.
+cryptography==49.0.0
+kyber-py==1.2.0
+dilithium-py==1.4.0

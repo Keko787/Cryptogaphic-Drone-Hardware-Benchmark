@@ -1,0 +1,11 @@
+method,standard,family,impl,pub_key_bytes,sig_bytes,keygen_ms,sign_ms,verify_ms,iters,note
+ECDSA P-256,FIPS 186-5,classical,native,65,70,0.018491,0.031271,0.075440,2000,Quantum-broken (Shor); transitional/hybrid only
+ML-DSA-44,FIPS 204,lattice-pqc,native,1312,2420,0.034813,0.069634,0.028656,4000,
+ML-DSA-65,FIPS 204,lattice-pqc,native,1952,3309,0.050502,0.104476,0.043385,4000,NIST L3 default
+ML-DSA-87,FIPS 204,lattice-pqc,native,2592,4627,0.072470,0.130966,0.064518,3000,
+SLH-DSA-SHA2-128f,FIPS 205,hash-pqc,native,32,17088,0.397224,9.069561,0.842426,200,fast variant
+SLH-DSA-SHA2-128s,FIPS 205,hash-pqc,native,32,7856,24.456307,186.482950,0.321810,60,small variant
+SLH-DSA-SHA2-192f,FIPS 205,hash-pqc,native,48,35664,0.583768,15.513587,1.172859,120,
+SLH-DSA-SHA2-256f,FIPS 205,hash-pqc,native,64,49856,1.523004,31.912667,1.195820,80,
+"WOTS+ (n=32,w=16)",RFC 8391 / SP 800-208 family,hash-pqc,pure-python,2176,2144,1.308415,0.654347,0.642559,400,ONE-TIME key; raw OTS inside XMSS/SLH-DSA. Pure-Python: not vs native rows
+SRAM PUF (FE reconstruct),SP 800-90B + fuzzy extractor,hardware-anchor,software-proxy,352,0,0.960575,0.524992,0.000000,2000,"ANCHOR not signature. sign col = REP reconstruct; FE+KDF compute only, excludes silicon power-up/settling/health-test latency. Pure-Python"
