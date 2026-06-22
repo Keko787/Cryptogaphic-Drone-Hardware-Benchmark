@@ -1,0 +1,2 @@
+operation,family,impl,avg_us,median_us,stdev_us,iters,detail,note
+SRAM PUF FE reconstruct,hardware-anchor,software-proxy,350.9960,347.3500,17.4270,200,helper 352 B,"ANCHOR not signature; FE+KDF compute only, excludes silicon latency"

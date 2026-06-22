@@ -1,24 +1,24 @@
 operation,family,impl,avg_ms,median_ms,stdev_ms,iters,detail,note
-SHA-256,hash,native(openssl),0.002000,0.001300,0.001208,3,input 110 B,
-HMAC-SHA256,mac,native(openssl),0.004033,0.004100,0.000249,3,input 110 B,
-XOR (buffer combine),xor,python-int,0.005667,0.005700,0.000047,3,4096 B operands,
-AES-256-GCM encrypt,aead,native(openssl),0.001600,0.001500,0.000294,3,pt 110 B,benchmark reuses one nonce; never reuse a GCM nonce in production
-AES-256-GCM decrypt,aead,native(openssl),0.001500,0.001500,0.000082,3,ct 126 B,
-ECC scalar mult (P-256),ecc,native(openssl),0.068300,0.068200,0.000216,3,k*P on secp256r1 (ECDH),
-Merkle tree build,merkle,python+openssl-sha,0.901100,0.876400,0.038012,3,"1024 leaves, root over 1023 nodes",
-Merkle proof verify,merkle,python+openssl-sha,0.008767,0.008800,0.000047,3,10 sibling hashes (log2 N),
-XOR filter build (xor8),filter,pure-python,39.350500,39.166300,0.467894,3,"10000 keys, 12333 slots",
-XOR filter query (xor8),filter,pure-python,0.001800,0.001800,0.000082,3,3 lookups + 2 XOR + compare,
-WOTS+ keygen,hash-pqc,pure-python,1.289367,1.252200,0.061908,3,"n=32,w=16",ONE-TIME key; raw OTS inside XMSS/SLH-DSA. Pure-Python reference.
-WOTS+ sign,hash-pqc,pure-python,0.654233,0.653600,0.004472,3,sig 2144 B,ONE-TIME key; raw OTS inside XMSS/SLH-DSA. Pure-Python reference.
-WOTS+ verify,hash-pqc,pure-python,0.602133,0.604500,0.004831,3,,ONE-TIME key; raw OTS inside XMSS/SLH-DSA. Pure-Python reference.
-Lattice NTT poly-mul,lattice-pqc,pure-python,0.774733,0.772100,0.005356,3,R_q n=256 q=3329 (NTT + pointwise + iNTT),
-Dilithium (ML-DSA-65) keygen,lattice-pqc,pure-python,12.234367,11.978600,0.399917,3,FIPS 204; pk 1952 B,
-Dilithium (ML-DSA-65) sign,lattice-pqc,pure-python,149.257367,138.358200,70.711108,3,sig 3309 B,
-Dilithium (ML-DSA-65) verify,lattice-pqc,pure-python,17.082300,17.096900,0.194763,3,,
-Kyber (ML-KEM-768) keygen,lattice-kem,pure-python,4.756933,4.814400,0.096131,3,FIPS 203; ek 1184 B,
-Kyber (ML-KEM-768) encapsulate,lattice-kem,pure-python,6.023100,5.834000,0.359988,3,ct 1088 B,
-Kyber (ML-KEM-768) decapsulate,lattice-kem,pure-python,7.614833,7.647500,0.145226,3,,
-ECDSA P-256 keygen,classical-sig,native(openssl),0.023233,0.023300,0.000249,3,,Quantum-broken (Shor); transitional/hybrid only
-ECDSA P-256 sign,classical-sig,native(openssl),0.033967,0.033900,0.000249,3,sig 71 B,
-ECDSA P-256 verify,classical-sig,native(openssl),0.089333,0.089400,0.000094,3,,
+SHA-256,hash,native(openssl),0.004053,0.004019,0.000495,1000,input 110 B,
+HMAC-SHA256,mac,native(openssl),0.016613,0.016518,0.001230,1000,input 110 B,
+XOR (buffer combine),xor,python-int,0.016042,0.015963,0.001173,1000,4096 B operands,
+AES-256-GCM encrypt,aead,native(openssl),0.025992,0.025814,0.002273,1000,pt 110 B,benchmark reuses one nonce; never reuse a GCM nonce in production
+AES-256-GCM decrypt,aead,native(openssl),0.026203,0.026037,0.001971,1000,ct 126 B,
+ECC scalar mult (P-256),ecc,native(openssl),0.278562,0.277201,0.005173,1000,k*P on secp256r1 (ECDH),
+Merkle tree build,merkle,python+openssl-sha,3.442831,3.441587,0.018873,1000,"1024 leaves, root over 1023 nodes",
+Merkle proof verify,merkle,python+openssl-sha,0.033953,0.033778,0.002132,1000,10 sibling hashes (log2 N),
+XOR filter build (xor8),filter,pure-python,223.963397,223.839456,1.772174,1000,"10000 keys, 12333 slots",
+XOR filter query (xor8),filter,pure-python,0.010055,0.009916,0.002629,1000,3 lookups + 2 XOR + compare,
+WOTS+ keygen,hash-pqc,pure-python,5.938805,5.933613,0.038668,1000,"n=32,w=16",ONE-TIME key; raw OTS inside XMSS/SLH-DSA. Pure-Python reference.
+WOTS+ sign,hash-pqc,pure-python,3.209600,3.207684,0.023877,1000,sig 2144 B,ONE-TIME key; raw OTS inside XMSS/SLH-DSA. Pure-Python reference.
+WOTS+ verify,hash-pqc,pure-python,2.955259,2.955945,0.020898,1000,,ONE-TIME key; raw OTS inside XMSS/SLH-DSA. Pure-Python reference.
+Lattice NTT poly-mul,lattice-pqc,pure-python,4.066205,4.065926,0.050792,1000,R_q n=256 q=3329 (NTT + pointwise + iNTT),
+Dilithium (ML-DSA-65) keygen,lattice-pqc,pure-python,70.265859,70.201885,0.472154,1000,FIPS 204; pk 1952 B,
+Dilithium (ML-DSA-65) sign,lattice-pqc,pure-python,388.930972,304.574408,273.274706,1000,sig 3309 B,
+Dilithium (ML-DSA-65) verify,lattice-pqc,pure-python,75.717502,75.702125,0.332272,1000,,
+Kyber (ML-KEM-768) keygen,lattice-kem,pure-python,19.879004,19.847274,0.192351,1000,FIPS 203; ek 1184 B,
+Kyber (ML-KEM-768) encapsulate,lattice-kem,pure-python,27.154249,27.150776,0.104637,1000,ct 1088 B,
+Kyber (ML-KEM-768) decapsulate,lattice-kem,pure-python,36.521010,36.513222,0.157991,1000,,
+ECDSA P-256 keygen,classical-sig,native(openssl),0.087579,0.087018,0.003914,1000,,Quantum-broken (Shor); transitional/hybrid only
+ECDSA P-256 sign,classical-sig,native(openssl),0.155558,0.154591,0.004814,1000,sig 72 B,
+ECDSA P-256 verify,classical-sig,native(openssl),0.383066,0.381254,0.006042,1000,,

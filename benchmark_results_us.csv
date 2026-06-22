@@ -1,0 +1,24 @@
+operation,family,impl,avg_us,median_us,stdev_us,iters,detail,note
+SHA-256,hash,native(openssl),4.0530,4.0190,0.4950,1000,input 110 B,
+HMAC-SHA256,mac,native(openssl),16.6130,16.5180,1.2300,1000,input 110 B,
+XOR (buffer combine),xor,python-int,16.0420,15.9630,1.1730,1000,4096 B operands,
+AES-256-GCM encrypt,aead,native(openssl),25.9920,25.8140,2.2730,1000,pt 110 B,benchmark reuses one nonce; never reuse a GCM nonce in production
+AES-256-GCM decrypt,aead,native(openssl),26.2030,26.0370,1.9710,1000,ct 126 B,
+ECC scalar mult (P-256),ecc,native(openssl),278.5620,277.2010,5.1730,1000,k*P on secp256r1 (ECDH),
+Merkle tree build,merkle,python+openssl-sha,3442.8310,3441.5870,18.8730,1000,"1024 leaves, root over 1023 nodes",
+Merkle proof verify,merkle,python+openssl-sha,33.9530,33.7780,2.1320,1000,10 sibling hashes (log2 N),
+XOR filter build (xor8),filter,pure-python,223963.3970,223839.4560,1772.1740,1000,"10000 keys, 12333 slots",
+XOR filter query (xor8),filter,pure-python,10.0550,9.9160,2.6290,1000,3 lookups + 2 XOR + compare,
+WOTS+ keygen,hash-pqc,pure-python,5938.8050,5933.6130,38.6680,1000,"n=32,w=16",ONE-TIME key; raw OTS inside XMSS/SLH-DSA. Pure-Python reference.
+WOTS+ sign,hash-pqc,pure-python,3209.6000,3207.6840,23.8770,1000,sig 2144 B,ONE-TIME key; raw OTS inside XMSS/SLH-DSA. Pure-Python reference.
+WOTS+ verify,hash-pqc,pure-python,2955.2590,2955.9450,20.8980,1000,,ONE-TIME key; raw OTS inside XMSS/SLH-DSA. Pure-Python reference.
+Lattice NTT poly-mul,lattice-pqc,pure-python,4066.2050,4065.9260,50.7920,1000,R_q n=256 q=3329 (NTT + pointwise + iNTT),
+Dilithium (ML-DSA-65) keygen,lattice-pqc,pure-python,70265.8590,70201.8850,472.1540,1000,FIPS 204; pk 1952 B,
+Dilithium (ML-DSA-65) sign,lattice-pqc,pure-python,388930.9720,304574.4080,273274.7060,1000,sig 3309 B,
+Dilithium (ML-DSA-65) verify,lattice-pqc,pure-python,75717.5020,75702.1250,332.2720,1000,,
+Kyber (ML-KEM-768) keygen,lattice-kem,pure-python,19879.0040,19847.2740,192.3510,1000,FIPS 203; ek 1184 B,
+Kyber (ML-KEM-768) encapsulate,lattice-kem,pure-python,27154.2490,27150.7760,104.6370,1000,ct 1088 B,
+Kyber (ML-KEM-768) decapsulate,lattice-kem,pure-python,36521.0100,36513.2220,157.9910,1000,,
+ECDSA P-256 keygen,classical-sig,native(openssl),87.5790,87.0180,3.9140,1000,,Quantum-broken (Shor); transitional/hybrid only
+ECDSA P-256 sign,classical-sig,native(openssl),155.5580,154.5910,4.8140,1000,sig 72 B,
+ECDSA P-256 verify,classical-sig,native(openssl),383.0660,381.2540,6.0420,1000,,
